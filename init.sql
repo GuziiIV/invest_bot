@@ -7,7 +7,8 @@ CREATE TABLE instruments (
     sector VARCHAR(50),  -- нефть, IT, банк и т.д.
     board VARCHAR(20),   -- TQBR, TQOB и т.д.
     currency VARCHAR(3) DEFAULT 'RUB',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    name VARCHAR(50)
 );
 
 -- Цены
@@ -61,8 +62,9 @@ CREATE TABLE bond_metrics (
 -- Макро
 CREATE TABLE macro (
     date DATE PRIMARY KEY,
-    key_rate NUMERIC(6,4),  -- ЦБ %
-    inflation_cpi NUMERIC(6,4)  -- годовая инфляция %
+    key_rate NUMERIC(6,2),  -- ЦБ %
+    inflation_cpi NUMERIC(6,2),  -- годовая инфляция %
+    USD/RUB NUMERIC(10,4)
 );
 
 -- Пользователи и портфели
